@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AvoBae — Fresh Avocados Delivered</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  /* ─── Tokens ─── */
+  :root {
+    --cream:   #F7F4ED;
+    --ink:     #1A1A0F;
+    --grove:   #2D5016;
+    --leaf:    #4C7A1E;
+    --ripe:    #6B8F3E;
+    --butter:  #C8E06B;
+    --pit:     #7B4B28;
+    --white:   #FFFFFF;
+    --muted:   #7A7A6A;
+    --border:  #D8D4C6;
+
+    --f-display: 'Playfair Display', serif;
+    --f-body:    'DM Sans', sans-serif;
+
+    --r: 14px;
+    --shadow: 0 4px 24px rgba(26,26,15,.08);
+    --shadow-lg: 0 12px 48px rgba(26,26,15,.14);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--f-body);
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(247,244,237,.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5vw;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+  }
+
+  .nav-logo {
+    font-family: var(--f-display);
+    font-size: 1.6rem; font-weight: 900;
+    color: var(--grove);
+    text-decoration: none;
+    display: flex; align-items: center; gap: .4rem;
+  }
+  .nav-logo span { color: var(--butter); -webkit-text-stroke: 1.5px var(--grove); }
+
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none; font-size: .9rem; font-weight: 500;
+    color: var(--ink); transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--grove); }
+
+  .nav-cta {
+    background: var(--grove); color: var(--cream) !important;
+    padding: .55rem 1.3rem; border-radius: 50px;
+    transition: background .2s !important;
+  }
+  .nav-cta:hover { background: var(--leaf) !important; }
+
+  .nav-cart {
+    position: relative; cursor: pointer;
+    font-size: 1.4rem; padding: .4rem;
+    display: flex; align-items: center;
+  }
+  .cart-badge {
+    position: absolute; top: 0; right: 0;
+    background: var(--butter); color: var(--grove);
+    font-size: .6rem; font-weight: 700;
+    width: 17px; height: 17px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+  .burger span { width: 24px; height: 2px; background: var(--grove); border-radius: 2px; transition: .3s; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 88vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 4rem 5vw;
+    gap: 3rem;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 70% 50%, rgba(200,224,107,.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-text h1 {
+    font-family: var(--f-display);
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.0;
+    color: var(--grove);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-text h1 em {
+    font-style: italic;
+    color: var(--ripe);
+    display: block;
+    font-size: 1.1em;
+  }
+
+  .hero-sub {
+    font-size: 1.1rem; color: var(--muted);
+    max-width: 420px; margin-bottom: 2.5rem; font-weight: 300;
+  }
+
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--grove); color: var(--cream);
+    border: none; padding: .85rem 2rem; border-radius: 50px;
+    font-family: var(--f-body); font-size: 1rem; font-weight: 600;
+    cursor: pointer; transition: all .25s; text-decoration: none;
+    display: inline-flex; align-items: center; gap: .5rem;
+  }
+  .btn-primary:hover { background: var(--leaf); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(45,80,22,.3); }
+
+  .btn-outline {
+    background: transparent; color: var(--grove);
+    border: 2px solid var(--grove); padding: .85rem 2rem; border-radius: 50px;
+    font-family: var(--f-body); font-size: 1rem; font-weight: 600;
+    cursor: pointer; transition: all .25s; text-decoration: none;
+  }
+  .btn-outline:hover { background: var(--grove); color: var(--cream); }
+
+  .hero-visual {
+    display: flex; justify-content: center; align-items: center;
+    position: relative;
+  }
+
+  .avo-big {
+    font-size: clamp(10rem, 20vw, 18rem);
+    line-height: 1;
+    filter: drop-shadow(0 30px 60px rgba(45,80,22,.2));
+    animation: float 4s ease-in-out infinite;
+    user-select: none;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-18px); }
+  }
+
+  .badge-fresh {
+    position: absolute; top: 10%; right: 5%;
+    background: var(--grove); color: var(--butter);
+    font-family: var(--f-display); font-size: 1rem;
+    padding: .6rem 1rem; border-radius: 50px;
+    font-weight: 700; rotate: 8deg;
+    box-shadow: 0 4px 16px rgba(0,0,0,.15);
+  }
+
+  .badge-organic {
+    position: absolute; bottom: 12%; left: 0%;
+    background: var(--butter); color: var(--grove);
+    font-size: .85rem; font-weight: 700;
+    padding: .5rem 1rem; border-radius: 50px;
+    rotate: -6deg;
+    box-shadow: 0 4px 16px rgba(0,0,0,.1);
+  }
+
+  /* ─── STATS ─── */
+  .stats {
+    background: var(--grove);
+    padding: 2.5rem 5vw;
+    display: flex; justify-content: center; gap: 4rem; flex-wrap: wrap;
+  }
+
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: var(--f-display); font-size: 2.4rem; font-weight: 900;
+    color: var(--butter);
+  }
+  .stat-label { font-size: .85rem; color: rgba(247,244,237,.7); font-weight: 300; }
+
+  /* ─── SECTION WRAPPER ─── */
+  .section { padding: 5rem 5vw; }
+  .section-label {
+    display: inline-flex; align-items: center; gap: .5rem;
+    font-size: .8rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--ripe); margin-bottom: 1rem;
+  }
+  .section-label::before { content: ''; width: 24px; height: 2px; background: var(--ripe); border-radius: 2px; }
+  .section-title {
+    font-family: var(--f-display); font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 700; color: var(--ink); margin-bottom: 1rem;
+  }
+  .section-sub { color: var(--muted); max-width: 520px; margin-bottom: 3rem; }
+
+  /* ─── PRICE TICKER ─── */
+  #prices { background: var(--white); }
+
+  .price-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .price-card {
+    border: 1px solid var(--border); border-radius: var(--r);
+    padding: 1.8rem 1.5rem;
+    background: var(--cream);
+    transition: all .25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .price-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+
+  .price-card::after {
+    content: '🥑';
+    position: absolute; right: -8px; bottom: -8px;
+    font-size: 4rem; opacity: .08;
+    pointer-events: none;
+  }
+
+  .price-variety {
+    font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: .5rem;
+  }
+  .price-name {
+    font-family: var(--f-display); font-size: 1.4rem; font-weight: 700; color: var(--grove);
+    margin-bottom: .8rem;
+  }
+  .price-row { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 1.2rem; }
+  .price-amount {
+    font-size: 2rem; font-weight: 700; color: var(--ink);
+  }
+  .price-amount sub { font-size: 1rem; color: var(--muted); }
+  .price-unit { font-size: .85rem; color: var(--muted); }
+
+  .price-tag {
+    display: inline-block; background: var(--butter); color: var(--grove);
+    font-size: .72rem; font-weight: 700; padding: .2rem .7rem; border-radius: 50px;
+    margin-bottom: 1.2rem;
+  }
+
+  .price-tag.hot { background: #FFD6B0; color: #7B4B28; }
+  .price-tag.new-arr { background: #C8E8FF; color: #1A5580; }
+
+  .btn-add {
+    width: 100%; padding: .7rem; border-radius: 50px;
+    border: 2px solid var(--grove); color: var(--grove);
+    background: transparent; font-family: var(--f-body);
+    font-size: .9rem; font-weight: 600; cursor: pointer;
+    transition: all .2s;
+  }
+  .btn-add:hover { background: var(--grove); color: var(--cream); }
+
+  /* ─── RIPENESS GUIDE ─── */
+  .ripeness-bar {
+    display: flex; gap: .5rem; margin-top: .4rem; margin-bottom: 1.2rem;
+  }
+  .ripeness-dot {
+    width: 12px; height: 12px; border-radius: 50%;
+    border: 2px solid var(--border);
+  }
+  .ripeness-dot.filled { border-color: transparent; }
+  .r1 { background: #A8D870; }
+  .r2 { background: #6B8F3E; }
+  .r3 { background: #4C7A1E; }
+  .r4 { background: #2D5016; }
+  .r5 { background: #1A2E0A; }
+
+  /* ─── VENDORS ─── */
+  #vendors { background: var(--cream); }
+
+  .vendor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .vendor-card {
+    background: var(--white); border-radius: var(--r);
+    padding: 1.8rem; border: 1px solid var(--border);
+    transition: all .25s; cursor: pointer;
+  }
+  .vendor-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+
+  .vendor-header { display: flex; gap: 1rem; align-items: center; margin-bottom: 1rem; }
+  .vendor-avatar {
+    width: 54px; height: 54px; border-radius: 14px;
+    background: var(--grove); color: var(--butter);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem;
+  }
+  .vendor-name { font-family: var(--f-display); font-size: 1.2rem; font-weight: 700; color: var(--ink); }
+  .vendor-loc { font-size: .82rem; color: var(--muted); }
+
+  .vendor-stars { color: #F59E0B; font-size: .9rem; margin-bottom: .8rem; }
+  .vendor-stars span { color: var(--muted); font-size: .82rem; margin-left: .3rem; }
+
+  .vendor-chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1.2rem; }
+  .vendor-chip {
+    background: rgba(76,122,30,.1); color: var(--leaf);
+    font-size: .72rem; font-weight: 600; padding: .2rem .7rem; border-radius: 50px;
+  }
+
+  .vendor-meta { display: flex; justify-content: space-between; font-size: .82rem; color: var(--muted); }
+  .vendor-meta strong { color: var(--ink); }
+
+  .vendor-badge {
+    margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+
+  .verified { color: var(--leaf); font-size: .8rem; font-weight: 600; }
+  .btn-shop {
+    background: var(--grove); color: var(--cream);
+    border: none; padding: .45rem 1.1rem; border-radius: 50px;
+    font-family: var(--f-body); font-size: .82rem; font-weight: 600;
+    cursor: pointer; transition: background .2s;
+  }
+  .btn-shop:hover { background: var(--leaf); }
+
+  /* ─── HOW IT WORKS ─── */
+  #how { background: var(--grove); }
+  #how .section-label { color: var(--butter); }
+  #how .section-label::before { background: var(--butter); }
+  #how .section-title { color: var(--cream); }
+  #how .section-sub { color: rgba(247,244,237,.65); }
+
+  .steps {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 2rem;
+  }
+  .step {
+    background: rgba(255,255,255,.06); border-radius: var(--r);
+    padding: 2rem 1.5rem; border: 1px solid rgba(255,255,255,.1);
+    transition: background .25s;
+  }
+  .step:hover { background: rgba(255,255,255,.1); }
+  .step-icon { font-size: 2.4rem; margin-bottom: 1rem; }
+  .step-num { font-family: var(--f-display); font-size: .8rem; color: var(--butter); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin-bottom: .5rem; }
+  .step-title { font-family: var(--f-display); font-size: 1.2rem; font-weight: 700; color: var(--cream); margin-bottom: .6rem; }
+  .step-desc { font-size: .88rem; color: rgba(247,244,237,.65); line-height: 1.7; }
+
+  /* ─── CART SIDEBAR ─── */
+  .cart-overlay {
+    position: fixed; inset: 0; background: rgba(26,26,15,.5);
+    z-index: 200; opacity: 0; pointer-events: none; transition: opacity .3s;
+  }
+  .cart-overlay.open { opacity: 1; pointer-events: all; }
+
+  .cart-sidebar {
+    position: fixed; top: 0; right: -420px; height: 100%;
+    width: min(420px, 100vw); background: var(--cream);
+    z-index: 201; transition: right .35s cubic-bezier(.4,0,.2,1);
+    display: flex; flex-direction: column;
+    box-shadow: -8px 0 40px rgba(0,0,0,.15);
+  }
+  .cart-sidebar.open { right: 0; }
+
+  .cart-head {
+    padding: 1.5rem 1.5rem 1rem;
+    border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .cart-head h3 { font-family: var(--f-display); font-size: 1.4rem; font-weight: 700; }
+  .cart-close { font-size: 1.5rem; background: none; border: none; cursor: pointer; color: var(--ink); }
+
+  .cart-items { flex: 1; overflow-y: auto; padding: 1rem 1.5rem; }
+
+  .cart-item {
+    display: flex; gap: 1rem; align-items: center;
+    padding: 1rem 0; border-bottom: 1px solid var(--border);
+  }
+  .cart-item-icon { font-size: 2.2rem; }
+  .cart-item-info { flex: 1; }
+  .cart-item-name { font-weight: 600; font-size: .95rem; }
+  .cart-item-price { font-size: .88rem; color: var(--muted); }
+  .cart-item-ctrl { display: flex; align-items: center; gap: .6rem; }
+  .ctrl-btn {
+    width: 28px; height: 28px; border-radius: 50%;
+    border: 1.5px solid var(--border); background: var(--white);
+    font-size: 1rem; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    color: var(--grove); font-weight: 700; transition: all .2s;
+  }
+  .ctrl-btn:hover { background: var(--grove); color: var(--cream); border-color: var(--grove); }
+  .ctrl-qty { font-weight: 600; font-size: .9rem; min-width: 20px; text-align: center; }
+  .cart-remove { font-size: .75rem; color: var(--muted); cursor: pointer; margin-top: .2rem; text-decoration: underline; }
+
+  .cart-empty { text-align: center; padding: 3rem 1rem; color: var(--muted); }
+  .cart-empty .empty-icon { font-size: 3.5rem; margin-bottom: 1rem; opacity: .4; }
+
+  .cart-foot {
+    padding: 1.2rem 1.5rem;
+    border-top: 1px solid var(--border);
+    background: var(--white);
+  }
+  .cart-total { display: flex; justify-content: space-between; margin-bottom: 1rem; }
+  .cart-total span { font-size: 1.1rem; font-weight: 600; }
+  .cart-total strong { font-size: 1.3rem; color: var(--grove); font-family: var(--f-display); }
+
+  .btn-checkout {
+    width: 100%; padding: 1rem; border-radius: 50px;
+    background: var(--grove); color: var(--cream);
+    border: none; font-family: var(--f-body); font-size: 1rem; font-weight: 700;
+    cursor: pointer; transition: all .25s;
+  }
+  .btn-checkout:hover { background: var(--leaf); transform: translateY(-1px); }
+
+  /* ─── TOAST ─── */
+  .toast {
+    position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(60px);
+    background: var(--grove); color: var(--cream);
+    padding: .8rem 1.6rem; border-radius: 50px;
+    font-weight: 600; font-size: .9rem; z-index: 300;
+    transition: transform .3s cubic-bezier(.4,0,.2,1), opacity .3s;
+    opacity: 0; pointer-events: none; white-space: nowrap;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--ink); color: rgba(247,244,237,.65);
+    padding: 4rem 5vw 2rem;
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr repeat(3, 1fr);
+    gap: 3rem; margin-bottom: 3rem;
+  }
+  .footer-brand h3 {
+    font-family: var(--f-display); font-size: 1.8rem; font-weight: 900;
+    color: var(--cream); margin-bottom: .8rem;
+  }
+  .footer-brand p { font-size: .88rem; line-height: 1.7; max-width: 240px; }
+  .footer-col h4 { color: var(--cream); font-size: .85rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 1rem; }
+  .footer-col a { display: block; color: rgba(247,244,237,.55); font-size: .88rem; text-decoration: none; margin-bottom: .6rem; transition: color .2s; }
+  .footer-col a:hover { color: var(--butter); }
+  .footer-bar { border-top: 1px solid rgba(255,255,255,.08); padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: gap; font-size: .82rem; }
+  .footer-bar a { color: rgba(247,244,237,.4); text-decoration: none; }
+
+  /* ─── NEWSLETTER ─── */
+  .nl-section {
+    background: var(--butter); padding: 4rem 5vw;
+    display: flex; justify-content: space-between; align-items: center; gap: 2rem; flex-wrap: wrap;
+  }
+  .nl-text h2 { font-family: var(--f-display); font-size: 1.9rem; font-weight: 700; color: var(--grove); }
+  .nl-text p { color: var(--leaf); margin-top: .4rem; }
+  .nl-form { display: flex; gap: .8rem; flex-wrap: wrap; }
+  .nl-form input {
+    padding: .85rem 1.3rem; border-radius: 50px; border: 2px solid var(--grove);
+    background: var(--white); font-family: var(--f-body); font-size: .95rem;
+    width: 280px; max-width: 100%; outline: none; color: var(--ink);
+  }
+  .nl-form input:focus { border-color: var(--leaf); }
+  .nl-form button {
+    background: var(--grove); color: var(--cream); border: none;
+    padding: .85rem 1.8rem; border-radius: 50px;
+    font-family: var(--f-body); font-size: .95rem; font-weight: 700;
+    cursor: pointer; transition: background .2s;
+  }
+  .nl-form button:hover { background: var(--leaf); }
+
+  /* ─── MOBILE ─── */
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; padding: 3rem 5vw; text-align: center; }
+    .hero-text h1 { font-size: 2.8rem; }
+    .hero-sub { margin-left: auto; margin-right: auto; }
+    .hero-actions { justify-content: center; }
+    .hero-visual { order: -1; }
+    .avo-big { font-size: 9rem; }
+    .badge-fresh { top: 0; right: 0; }
+    .badge-organic { bottom: 0; left: 0; }
+    .stats { gap: 2rem; }
+    .nav-links { display: none; }
+    .burger { display: flex; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .nl-section { flex-direction: column; text-align: center; }
+  }
+
+  @media (max-width: 480px) {
+    .footer-grid { grid-template-columns: 1fr; }
+    .stats { gap: 1.5rem; }
+    .stat-num { font-size: 1.8rem; }
+  }
+
+  /* ─── Mobile Nav Open ─── */
+  .nav-links.open {
+    display: flex; flex-direction: column; position: fixed;
+    top: 68px; left: 0; right: 0; bottom: 0;
+    background: var(--cream); padding: 2rem 5vw; z-index: 99;
+    gap: 1.5rem; align-items: flex-start;
+  }
+  .nav-links.open a { font-size: 1.3rem; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .avo-big { animation: none; }
+    * { transition-duration: 0.01ms !important; }
+  }
+
+  /* ─── PAGES ─── */
+  .page { min-height: 60vh; }
+
+  /* ─── AUTH / FORMS ─── */
+  .auth-card {
+    background: var(--white); border: 1px solid var(--border); border-radius: var(--r);
+    padding: 2.2rem; box-shadow: var(--shadow);
+  }
+  .tabs { display: flex; margin-bottom: 1.8rem; border-bottom: 1px solid var(--border); }
+  .tab-btn {
+    flex: 1; padding: .8rem; background: transparent; border: none;
+    border-bottom: 3px solid transparent; font-weight: 700; cursor: pointer;
+    color: var(--muted); font-family: var(--f-body); font-size: 1rem; transition: all .2s;
+  }
+  .tab-btn.active { color: var(--grove); border-color: var(--grove); }
+
+  .form-group { margin-bottom: 1.2rem; }
+  .form-group label { display: block; font-size: .82rem; font-weight: 700; margin-bottom: .4rem; color: var(--ink); }
+  .form-group input, .form-group textarea, .form-group select {
+    width: 100%; padding: .75rem 1rem; border: 1.5px solid var(--border); border-radius: 10px;
+    font-family: var(--f-body); font-size: .95rem; background: var(--white); outline: none;
+    color: var(--ink); transition: border-color .2s;
+  }
+  .form-group input:focus, .form-group textarea:focus { border-color: var(--grove); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-error {
+    color: #B3261E; font-size: .82rem; margin: -0.6rem 0 1rem; display: none;
+  }
+
+  /* ─── USER MENU ─── */
+  .user-chip {
+    display: flex; align-items: center; gap: .4rem; cursor: pointer; position: relative;
+    font-size: .88rem; font-weight: 600; color: var(--grove); white-space: nowrap;
+  }
+  .user-dropdown {
+    position: absolute; top: 130%; right: 0; background: var(--white);
+    border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow-lg);
+    min-width: 170px; display: none; flex-direction: column; overflow: hidden; z-index: 150;
+  }
+  .user-dropdown.open { display: flex; }
+  .user-dropdown a { padding: .75rem 1rem; font-size: .86rem; color: var(--ink); text-decoration: none; }
+  .user-dropdown a:hover { background: var(--cream); }
+  .login-link {
+    font-size: .85rem; font-weight: 700; color: var(--grove) !important;
+    border: 2px solid var(--grove); padding: .45rem 1.1rem; border-radius: 50px;
+    text-decoration: none; white-space: nowrap; transition: all .2s;
+  }
+  .login-link:hover { background: var(--grove); color: var(--cream) !important; }
+
+  /* ─── CONTACT ─── */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+
+  /* ─── CHECKOUT ─── */
+  .checkout-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2.5rem; align-items: start; }
+  .order-summary-card {
+    background: var(--white); border: 1px solid var(--border); border-radius: var(--r);
+    padding: 1.8rem; position: sticky; top: 90px;
+  }
+  .summary-row { display: flex; justify-content: space-between; font-size: .9rem; padding: .5rem 0; color: var(--muted); }
+  .summary-row.total {
+    border-top: 1px solid var(--border); margin-top: .5rem; padding-top: 1rem;
+    font-weight: 700; color: var(--ink); font-size: 1.1rem;
+  }
+  .pay-methods { display: flex; flex-direction: column; gap: .8rem; margin-bottom: 1rem; }
+  .pay-option {
+    display: flex; align-items: center; gap: .9rem; border: 1.5px solid var(--border);
+    border-radius: 10px; padding: 1rem; cursor: pointer; transition: all .2s; font-size: 1.3rem;
+  }
+  .pay-option.selected { border-color: var(--grove); background: rgba(76,122,30,.06); }
+  .pay-option strong { font-size: .92rem; font-family: var(--f-body); color: var(--ink); }
+
+  /* ─── TRACKING ─── */
+  .order-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--r); padding: 1.8rem; margin-bottom: 1.5rem; }
+  .order-card-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; margin-bottom: .6rem; }
+  .order-id { font-weight: 700; color: var(--grove); font-family: var(--f-display); }
+  .order-date { font-size: .82rem; color: var(--muted); }
+
+  .tracker { display: flex; justify-content: space-between; position: relative; margin: 2rem 0 1.5rem; }
+  .tracker::before { content: ''; position: absolute; top: 18px; left: 0; right: 0; height: 3px; background: var(--border); z-index: 0; }
+  .tracker-fill { position: absolute; top: 18px; left: 0; height: 3px; background: var(--grove); z-index: 1; transition: width .6s ease; }
+  .tstep { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; flex: 1; text-align: center; }
+  .tstep-dot {
+    width: 38px; height: 38px; border-radius: 50%; background: var(--white); border: 3px solid var(--border);
+    display: flex; align-items: center; justify-content: center; font-size: 1.05rem; margin-bottom: .5rem;
+    color: var(--muted); font-weight: 700; transition: all .3s;
+  }
+  .tstep.done .tstep-dot { border-color: var(--grove); background: var(--grove); color: var(--cream); }
+  .tstep.current .tstep-dot { border-color: var(--leaf); background: var(--butter); color: var(--grove); }
+  .tstep-label { font-size: .7rem; color: var(--muted); font-weight: 600; max-width: 84px; }
+  .tstep.done .tstep-label, .tstep.current .tstep-label { color: var(--ink); }
+
+  .empty-state { text-align: center; padding: 4rem 1rem; color: var(--muted); }
+  .empty-state .icon { font-size: 3.5rem; margin-bottom: 1rem; opacity: .4; }
+
+  @media (max-width: 768px) {
+    .checkout-grid, .contact-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .order-summary-card { position: static; }
+    .tstep-label { font-size: .62rem; max-width: 60px; }
+    .tstep-dot { width: 30px; height: 30px; font-size: .85rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo" onclick="showPage('home');return false;">Avo<span>Bae</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#" onclick="goHome('prices');return false;">Prices</a></li>
+    <li><a href="#" onclick="goHome('vendors');return false;">Vendors</a></li>
+    <li><a href="#" onclick="goHome('how');return false;">How It Works</a></li>
+    <li><a href="#" onclick="showPage('contact');return false;">Contact</a></li>
+    <li><a href="#" onclick="showPage('tracking');return false;">Track Order</a></li>
+    <li><a href="#" class="nav-cta" onclick="goHome('prices');return false;">Shop Now</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:1rem;">
+    <div id="authArea"></div>
+    <div class="nav-cart" onclick="toggleCart()">
+      🛒
+      <div class="cart-badge" id="cartBadge">0</div>
+    </div>
+    <div class="burger" id="burger" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<div id="page-home" class="page">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <p class="section-label">Premium Avocados</p>
+    <h1>Life is<br>better <em>in green.</em></h1>
+    <p class="hero-sub">Farm-fresh avocados from trusted growers — delivered to your door before they're even ripe.</p>
+    <div class="hero-actions">
+      <a href="#prices" class="btn-primary">🥑 Browse Avocados</a>
+      <a href="#vendors" class="btn-outline">View Vendors</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="badge-fresh">🌿 Farm Fresh</div>
+    <div class="avo-big">🥑</div>
+    <div class="badge-organic">✅ 100% Organic</div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><div class="stat-num">2,400+</div><div class="stat-label">Happy customers</div></div>
+  <div class="stat"><div class="stat-num">18</div><div class="stat-label">Verified vendors</div></div>
+  <div class="stat"><div class="stat-num">6</div><div class="stat-label">Varieties available</div></div>
+  <div class="stat"><div class="stat-num">48h</div><div class="stat-label">Farm to door</div></div>
+</div>
+
+<!-- PRICES -->
+<section class="section" id="prices">
+  <div>
+    <p class="section-label">Live Pricing</p>
+    <h2 class="section-title">Today's Avocado Prices</h2>
+    <p class="section-sub">Prices updated daily from all our vendors. Add to cart and we'll route your order to the closest available grower.</p>
+  </div>
+  <div class="price-grid" id="priceGrid"></div>
+</section>
+
+<!-- VENDORS -->
+<section class="section" id="vendors">
+  <p class="section-label">Our Network</p>
+  <h2 class="section-title">Trusted Vendors</h2>
+  <p class="section-sub">Every vendor on AvoBae is personally vetted, certified organic, and committed to fair-trade growing practices.</p>
+  <div class="vendor-grid" id="vendorGrid"></div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how">
+  <p class="section-label">The Process</p>
+  <h2 class="section-title" style="color:var(--cream)">From Grove to Guacamole</h2>
+  <p class="section-sub">Four simple steps. Your avocados are harvested to order, never sitting in a warehouse.</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-icon">🔍</div>
+      <div class="step-num">Step 01</div>
+      <div class="step-title">Browse & Compare</div>
+      <div class="step-desc">Check live prices from all vendors side by side. Filter by variety, ripeness, and price.</div>
+    </div>
+    <div class="step">
+      <div class="step-icon">🛒</div>
+      <div class="step-num">Step 02</div>
+      <div class="step-title">Add to Cart</div>
+      <div class="step-desc">Pick your avocados and select your preferred ripeness level for delivery.</div>
+    </div>
+    <div class="step">
+      <div class="step-icon">🌾</div>
+      <div class="step-num">Step 03</div>
+      <div class="step-title">Harvested Fresh</div>
+      <div class="step-desc">Your vendor picks your order fresh from the grove within 24 hours of purchase.</div>
+    </div>
+    <div class="step">
+      <div class="step-icon">🚚</div>
+      <div class="step-num">Step 04</div>
+      <div class="step-title">Delivered to You</div>
+      <div class="step-desc">Packed in breathable crates and delivered at the perfect ripeness for your schedule.</div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<div class="nl-section">
+  <div class="nl-text">
+    <h2>Never pay last week's price.</h2>
+    <p>Get daily price drops and harvest alerts straight to your inbox.</p>
+  </div>
+  <div class="nl-form">
+    <input type="email" placeholder="you@email.com" />
+    <button onclick="subscribeNL(this)">Get Alerts</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3>🥑 AvoBae</h3>
+      <p>The freshest avocados from the best growers, delivered right to your door. Life is definitely better in green.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <a href="#prices">Hass Avocados</a>
+      <a href="#prices">Reed Avocados</a>
+      <a href="#prices">Fuerte Avocados</a>
+      <a href="#prices">Bulk Orders</a>
+    </div>
+    <div class="footer-col">
+      <h4>Vendors</h4>
+      <a href="#" onclick="goHome('vendors');return false;">Browse Vendors</a>
+      <a href="#">Become a Vendor</a>
+      <a href="#" onclick="showPage('login');return false;">Vendor Login</a>
+      <a href="#">Quality Standards</a>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a href="#" onclick="showPage('tracking');return false;">Track Order</a>
+      <a href="#">Returns & Refunds</a>
+      <a href="#" onclick="showPage('contact');return false;">Contact Us</a>
+      <a href="#">FAQ</a>
+    </div>
+  </div>
+  <div class="footer-bar">
+    <span>© 2025 AvoBae. All rights reserved.</span>
+    <div style="display:flex;gap:1.5rem;">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Cookies</a>
+    </div>
+  </div>
+</footer>
+
+</div><!-- /page-home -->
+
+<!-- LOGIN / SIGNUP PAGE -->
+<div id="page-login" class="page" style="display:none">
+  <section class="section" style="padding-top:3rem;min-height:70vh;">
+    <div class="auth-card" style="max-width:440px;margin:0 auto;">
+      <div class="tabs">
+        <button class="tab-btn active" id="tabLoginBtn" onclick="switchAuthTab('login')" type="button">Log In</button>
+        <button class="tab-btn" id="tabSignupBtn" onclick="switchAuthTab('signup')" type="button">Sign Up</button>
+      </div>
+
+      <form id="loginForm" onsubmit="return handleLogin(event)">
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="loginEmail" required placeholder="you@email.com" />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="loginPassword" required placeholder="••••••••" />
+        </div>
+        <div class="form-error" id="loginError"></div>
+        <button type="submit" class="btn-primary" style="width:100%;justify-content:center;">Log In →</button>
+      </form>
+
+      <form id="signupForm" style="display:none" onsubmit="return handleSignup(event)">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="signupName" required placeholder="Jane Doe" />
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="signupEmail" required placeholder="you@email.com" />
+        </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="tel" id="signupPhone" required placeholder="98765 43210" />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="signupPassword" required placeholder="Min. 6 characters" />
+        </div>
+        <div class="form-error" id="signupError"></div>
+        <button type="submit" class="btn-primary" style="width:100%;justify-content:center;">Create Account →</button>
+      </form>
+
+      <p style="text-align:center;font-size:.78rem;color:var(--muted);margin-top:1.5rem;">
+        Demo store — your account is kept only in this browser session.
+      </p>
+    </div>
+  </section>
+</div>
+
+<!-- CONTACT PAGE -->
+<div id="page-contact" class="page" style="display:none">
+  <section class="section">
+    <p class="section-label">Get In Touch</p>
+    <h2 class="section-title">Contact AvoBae</h2>
+    <p class="section-sub">Questions about an order, bulk pricing, or becoming a vendor? Send us a message and we'll get back within 24 hours.</p>
+    <div class="contact-grid">
+      <form id="contactForm" onsubmit="return handleContact(event)">
+        <div class="form-row">
+          <div class="form-group"><label>Name</label><input type="text" id="contactName" required /></div>
+          <div class="form-group"><label>Email</label><input type="email" id="contactEmail" required /></div>
+        </div>
+        <div class="form-group"><label>Subject</label><input type="text" id="contactSubject" required placeholder="Order inquiry" /></div>
+        <div class="form-group"><label>Message</label><textarea id="contactMessage" rows="5" required placeholder="How can we help?"></textarea></div>
+        <button type="submit" class="btn-primary">Send Message →</button>
+      </form>
+      <div class="auth-card">
+        <h3 style="font-family:var(--f-display);color:var(--grove);margin-bottom:1.2rem;">Reach Us Directly</h3>
+        <p style="margin-bottom:.8rem;">📧 support@avobae.store</p>
+        <p style="margin-bottom:.8rem;">📞 +91 98765 43210</p>
+        <p style="margin-bottom:.8rem;">📍 Navi Mumbai, Maharashtra, India</p>
+        <p style="color:var(--muted);font-size:.85rem;">Mon–Sat, 9 AM – 7 PM IST</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- CHECKOUT / ADD TO CART PAGE -->
+<div id="page-checkout" class="page" style="display:none">
+  <section class="section">
+    <p class="section-label">Secure Checkout</p>
+    <h2 class="section-title">Complete Your Order</h2>
+    <div id="checkoutBody"></div>
+  </section>
+</div>
+
+<!-- ORDER TRACKING PAGE -->
+<div id="page-tracking" class="page" style="display:none">
+  <section class="section">
+    <p class="section-label">Order Status</p>
+    <h2 class="section-title">Track Your Delivery</h2>
+    <div id="trackingBody"></div>
+  </section>
+</div>
+
+<!-- CART OVERLAY -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+<!-- CART SIDEBAR -->
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-head">
+    <h3>🛒 Your Cart</h3>
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">
+      <div class="empty-icon">🥑</div>
+      <p>Your cart is empty.<br>Add some avocados!</p>
+    </div>
+  </div>
+  <div class="cart-foot" id="cartFoot" style="display:none">
+    <div class="cart-total">
+      <span>Total</span>
+      <strong id="cartTotal">₹0</strong>
+    </div>
+    <button class="btn-checkout" onclick="checkout()">Checkout →</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────────────────
+const products = [
+  { id:1, name:"Hass Avocado", variety:"Most Popular", price:149, unit:"per dozen", tag:"Best Seller", tagType:"hot", ripeness:4, emoji:"🥑" },
+  { id:2, name:"Reed Avocado", variety:"Premium Large", price:89, unit:"per piece", tag:"New Arrival", tagType:"new-arr", ripeness:2, emoji:"🥑" },
+  { id:3, name:"Fuerte Avocado", variety:"Classic Smooth", price:119, unit:"per dozen", tag:"Great Value", tagType:"", ripeness:3, emoji:"🥑" },
+  { id:4, name:"Pinkerton", variety:"Long Neck", price:199, unit:"per dozen", tag:"Limited Stock", tagType:"hot", ripeness:1, emoji:"🥑" },
+  { id:5, name:"Bacon Avocado", variety:"Mild & Buttery", price:99, unit:"per dozen", tag:"", tagType:"", ripeness:5, emoji:"🥑" },
+  { id:6, name:"Zutano Avocado", variety:"Early Season", price:79, unit:"per kg", tag:"Seasonal", tagType:"new-arr", ripeness:2, emoji:"🥑" },
+];
+
+const vendors = [
+  { id:1, name:"Green Grove Farms", loc:"Coorg, Karnataka", emoji:"🌾", rating:4.9, reviews:312, tags:["Organic","Hass","Reed","Fuerte"], minOrder:"₹500", delivery:"Next Day", verified:true },
+  { id:2, name:"Sahyadri Orchards", loc:"Nasik, Maharashtra", emoji:"🏔️", rating:4.7, reviews:218, tags:["Pinkerton","Bacon","Wholesale"], minOrder:"₹800", delivery:"2 Days", verified:true },
+  { id:3, name:"Deccan Harvest Co.", loc:"Pune, Maharashtra", emoji:"🌞", rating:4.8, reviews:145, tags:["Hass","Zutano","Premium"], minOrder:"₹400", delivery:"Same Day", verified:true },
+  { id:4, name:"Nilgiri Avocado House", loc:"Ooty, Tamil Nadu", emoji:"🌿", rating:4.6, reviews:98, tags:["Reed","Fuerte","Organic"], minOrder:"₹600", delivery:"2-3 Days", verified:false },
+  { id:5, name:"Konkan Fresh", loc:"Ratnagiri, Maharashtra", emoji:"🌊", rating:4.9, reviews:407, tags:["Hass","Seasonal","Bulk"], minOrder:"₹350", delivery:"Next Day", verified:true },
+  { id:6, name:"High Range Agroforest", loc:"Munnar, Kerala", emoji:"☕", rating:4.7, reviews:176, tags:["Bacon","Pinkerton","Small-Farm"], minOrder:"₹700", delivery:"2 Days", verified:true },
+];
+
+// ── CART ──────────────────────────────────────────────────────────────────
+let cart = {};
+
+function addToCart(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  cart[id] = cart[id] ? { ...cart[id], qty: cart[id].qty + 1 } : { ...p, qty: 1 };
+  updateCart();
+  showToast(`${p.emoji} ${p.name} added to cart!`);
+}
+
+function changeQty(id, delta) {
+  if (!cart[id]) return;
+  cart[id].qty += delta;
+  if (cart[id].qty <= 0) delete cart[id];
+  updateCart();
+}
+
+function removeItem(id) {
+  delete cart[id];
+  updateCart();
+}
+
+function updateCart() {
+  const items = Object.values(cart);
+  const total = items.reduce((s, i) => s + i.price * i.qty, 0);
+  const count = items.reduce((s, i) => s + i.qty, 0);
+
+  document.getElementById('cartBadge').textContent = count;
+
+  const el = document.getElementById('cartItems');
+  const foot = document.getElementById('cartFoot');
+
+  if (!items.length) {
+    el.innerHTML = `<div class="cart-empty"><div class="empty-icon">🥑</div><p>Your cart is empty.<br>Add some avocados!</p></div>`;
+    foot.style.display = 'none';
+    return;
+  }
+
+  foot.style.display = 'block';
+  document.getElementById('cartTotal').textContent = `₹${total.toLocaleString()}`;
+
+  el.innerHTML = items.map(i => `
+    <div class="cart-item">
+      <div class="cart-item-icon">${i.emoji}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${i.name}</div>
+        <div class="cart-item-price">₹${i.price} × ${i.qty} = ₹${(i.price * i.qty).toLocaleString()}</div>
+        <div class="cart-remove" onclick="removeItem(${i.id})">Remove</div>
+      </div>
+      <div class="cart-item-ctrl">
+        <button class="ctrl-btn" onclick="changeQty(${i.id}, -1)">−</button>
+        <span class="ctrl-qty">${i.qty}</span>
+        <button class="ctrl-btn" onclick="changeQty(${i.id}, +1)">+</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleCart() {
+  document.getElementById('cartSidebar').classList.toggle('open');
+  document.getElementById('cartOverlay').classList.toggle('open');
+}
+
+function checkout() {
+  toggleCart();
+  showPage('checkout');
+}
+
+// ── PAGE NAVIGATION ──────────────────────────────────────────────────────
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
+  const target = document.getElementById('page-' + id);
+  if (target) target.style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'auto' });
+  document.getElementById('navLinks').classList.remove('open');
+  if (id === 'checkout') renderCheckout();
+  if (id === 'tracking') { renderTracking(); loadOrders(); }
+}
+
+function goHome(anchor) {
+  showPage('home');
+  setTimeout(() => {
+    document.getElementById(anchor)?.scrollIntoView({ behavior: 'smooth' });
+  }, 60);
+}
+
+// ── AUTH (real accounts via the backend API / RDS) ───────────────────────
+const API_BASE = '/api'; // relative — works once the ALB routes /api/* to the app server
+let currentUser = null;
+let authToken = localStorage.getItem('avobae_token') || null;
+
+function switchAuthTab(tab) {
+  document.getElementById('tabLoginBtn').classList.toggle('active', tab === 'login');
+  document.getElementById('tabSignupBtn').classList.toggle('active', tab === 'signup');
+  document.getElementById('loginForm').style.display = tab === 'login' ? 'block' : 'none';
+  document.getElementById('signupForm').style.display = tab === 'signup' ? 'block' : 'none';
+}
+
+async function handleSignup(e) {
+  e.preventDefault();
+  const name = document.getElementById('signupName').value.trim();
+  const email = document.getElementById('signupEmail').value.trim().toLowerCase();
+  const phone = document.getElementById('signupPhone').value.trim();
+  const password = document.getElementById('signupPassword').value;
+  const err = document.getElementById('signupError');
+
+  if (password.length < 6) {
+    err.textContent = 'Password must be at least 6 characters.';
+    err.style.display = 'block';
+    return false;
+  }
+
+  try {
+    const res = await fetch(`${API_BASE}/auth/signup`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, email, phone, password })
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      err.textContent = data.error || 'Signup failed.';
+      err.style.display = 'block';
+      return false;
+    }
+    err.style.display = 'none';
+    authToken = data.token;
+    localStorage.setItem('avobae_token', authToken);
+    currentUser = data.user;
+    renderAuthArea();
+    showToast(`Welcome to AvoBae, ${data.user.name.split(' ')[0]}! 🥑`);
+    showPage('home');
+  } catch (netErr) {
+    err.textContent = 'Could not reach the server. Please try again.';
+    err.style.display = 'block';
+  }
+  return false;
+}
+
+async function handleLogin(e) {
+  e.preventDefault();
+  const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+  const password = document.getElementById('loginPassword').value;
+  const err = document.getElementById('loginError');
+
+  try {
+    const res = await fetch(`${API_BASE}/auth/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password })
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      err.textContent = data.error || 'Invalid email or password.';
+      err.style.display = 'block';
+      return false;
+    }
+    err.style.display = 'none';
+    authToken = data.token;
+    localStorage.setItem('avobae_token', authToken);
+    currentUser = data.user;
+    renderAuthArea();
+    showToast(`Welcome back, ${data.user.name.split(' ')[0]}!`);
+    showPage('home');
+    loadOrders();
+  } catch (netErr) {
+    err.textContent = 'Could not reach the server. Please try again.';
+    err.style.display = 'block';
+  }
+  return false;
+}
+
+async function tryRestoreSession() {
+  if (!authToken) return;
+  try {
+    const res = await fetch(`${API_BASE}/auth/me`, {
+      headers: { Authorization: `Bearer ${authToken}` }
+    });
+    if (!res.ok) { authToken = null; localStorage.removeItem('avobae_token'); return; }
+    const data = await res.json();
+    currentUser = data.user;
+    renderAuthArea();
+    loadOrders();
+  } catch (netErr) { /* offline — stay logged out until next successful call */ }
+}
+
+function logout() {
+  currentUser = null;
+  authToken = null;
+  localStorage.removeItem('avobae_token');
+  orders = [];
+  renderAuthArea();
+  showToast('Logged out. See you soon! 👋');
+  showPage('home');
+}
+
+document.addEventListener('DOMContentLoaded', tryRestoreSession);
+
+function toggleUserDropdown() {
+  document.getElementById('userDropdown')?.classList.toggle('open');
+}
+
+document.addEventListener('click', (e) => {
+  const chip = document.querySelector('.user-chip');
+  if (chip && !chip.contains(e.target)) {
+    document.getElementById('userDropdown')?.classList.remove('open');
+  }
+});
+
+function renderAuthArea() {
+  const el = document.getElementById('authArea');
+  if (!currentUser) {
+    el.innerHTML = `<a href="#" class="login-link" onclick="showPage('login');return false;">Login</a>`;
+  } else {
+    el.innerHTML = `
+      <div class="user-chip" onclick="toggleUserDropdown()">
+        👤 Hi, ${currentUser.name.split(' ')[0]}
+        <div class="user-dropdown" id="userDropdown">
+          <a href="#" onclick="showPage('tracking');return false;">📦 My Orders</a>
+          <a href="#" onclick="logout();return false;">🚪 Logout</a>
+        </div>
+      </div>`;
+  }
+}
+
+// ── CONTACT FORM ──────────────────────────────────────────────────────────
+async function handleContact(e) {
+  e.preventDefault();
+  const name = document.getElementById('contactName').value.trim();
+  const email = document.getElementById('contactEmail').value.trim();
+  const subject = document.getElementById('contactSubject').value.trim();
+  const message = document.getElementById('contactMessage').value.trim();
+
+  try {
+    const res = await fetch(`${API_BASE}/contact`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, email, subject, message })
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      showToast(data.error || 'Could not send message.');
+      return false;
+    }
+    document.getElementById('contactForm').reset();
+    showToast("Message sent! We'll reply within 24 hours. 📬");
+  } catch (netErr) {
+    showToast('Could not reach the server. Please try again.');
+  }
+  return false;
+}
+
+// ── CHECKOUT ──────────────────────────────────────────────────────────────
+let selectedPayment = 'card';
+
+function renderCheckout() {
+  const body = document.getElementById('checkoutBody');
+  const items = Object.values(cart);
+
+  if (!items.length) {
+    body.innerHTML = `<div class="empty-state"><div class="icon">🥑</div><p>Your cart is empty.</p><br>
+      <a href="#" class="btn-primary" onclick="goHome('prices');return false;">Browse Avocados →</a></div>`;
+    return;
+  }
+  if (!currentUser) {
+    body.innerHTML = `<div class="empty-state"><div class="icon">🔒</div><p>Please log in to complete your purchase.</p><br>
+      <a href="#" class="btn-primary" onclick="showPage('login');return false;">Login / Sign Up →</a></div>`;
+    return;
+  }
+
+  const total = items.reduce((s, i) => s + i.price * i.qty, 0);
+  const deliveryFee = total >= 500 ? 0 : 40;
+  const grandTotal = total + deliveryFee;
+  selectedPayment = 'card';
+
+  body.innerHTML = `
+    <div class="checkout-grid">
+      <div>
+        <div class="auth-card" style="margin-bottom:1.5rem;">
+          <h3 style="font-family:var(--f-display);color:var(--grove);margin-bottom:1.2rem;">Delivery Address</h3>
+          <div class="form-group"><label>Full Name</label><input id="ckName" value="${currentUser.name}" /></div>
+          <div class="form-row">
+            <div class="form-group"><label>Phone</label><input id="ckPhone" value="${currentUser.phone}" /></div>
+            <div class="form-group"><label>Pincode</label><input id="ckPincode" placeholder="400001" /></div>
+          </div>
+          <div class="form-group"><label>Address</label><textarea id="ckAddress" rows="2" placeholder="House no, street, area"></textarea></div>
+          <div class="form-group"><label>City</label><input id="ckCity" placeholder="Mumbai" /></div>
+        </div>
+        <div class="auth-card">
+          <h3 style="font-family:var(--f-display);color:var(--grove);margin-bottom:1.2rem;">Payment Method</h3>
+          <div class="pay-methods">
+            <label class="pay-option selected" onclick="selectPayment(this,'card')">💳 <div><strong>Credit / Debit Card</strong><div style="font-size:.78rem;color:var(--muted);">Visa, Mastercard, RuPay</div></div></label>
+            <label class="pay-option" onclick="selectPayment(this,'upi')">📱 <div><strong>UPI</strong><div style="font-size:.78rem;color:var(--muted);">Google Pay, PhonePe, Paytm</div></div></label>
+            <label class="pay-option" onclick="selectPayment(this,'cod')">💵 <div><strong>Cash on Delivery</strong><div style="font-size:.78rem;color:var(--muted);">Pay when it arrives</div></div></label>
+          </div>
+          <div id="payDetails"></div>
+        </div>
+      </div>
+      <div class="order-summary-card">
+        <h3 style="font-family:var(--f-display);margin-bottom:1rem;">Order Summary</h3>
+        ${items.map(i => `<div class="summary-row"><span>${i.emoji} ${i.name} × ${i.qty}</span><span>₹${(i.price * i.qty).toLocaleString()}</span></div>`).join('')}
+        <div class="summary-row"><span>Subtotal</span><span>₹${total.toLocaleString()}</span></div>
+        <div class="summary-row"><span>Delivery</span><span>${deliveryFee === 0 ? 'FREE' : '₹' + deliveryFee}</span></div>
+        <div class="summary-row total"><span>Total</span><span>₹${grandTotal.toLocaleString()}</span></div>
+        <button class="btn-checkout" style="margin-top:1rem;" onclick="placeOrder(${grandTotal})">Place Order →</button>
+      </div>
+    </div>
+  `;
+  renderPayDetails('card');
+}
+
+function selectPayment(el, val) {
+  document.querySelectorAll('.pay-option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedPayment = val;
+  renderPayDetails(val);
+}
+
+function renderPayDetails(val) {
+  const el = document.getElementById('payDetails');
+  if (!el) return;
+  if (val === 'card') {
+    el.innerHTML = `<div class="form-row" style="margin-top:1rem;">
+      <div class="form-group"><label>Card Number</label><input placeholder="•••• •••• •••• ••••" maxlength="19" /></div>
+      <div class="form-group"><label>Expiry</label><input placeholder="MM/YY" /></div>
+    </div>`;
+  } else if (val === 'upi') {
+    el.innerHTML = `<div class="form-group" style="margin-top:1rem;"><label>UPI ID</label><input placeholder="yourname@upi" /></div>`;
+  } else {
+    el.innerHTML = `<p style="margin-top:1rem;font-size:.85rem;color:var(--muted);">You'll pay in cash when your order arrives at your doorstep.</p>`;
+  }
+}
+
+// ── ORDERS & DELIVERY TRACKING ───────────────────────────────────────────
+let orders = [];
+let orderCounter = 1000;
+const statusSteps = [
+  { label: 'Confirmed', icon: '📝' },
+  { label: 'Packed', icon: '📦' },
+  { label: 'Shipped', icon: '🚚' },
+  { label: 'Out for Delivery', icon: '🛵' },
+  { label: 'Delivered', icon: '✅' }
+];
+
+async function placeOrder(total) {
+  const name = document.getElementById('ckName').value.trim();
+  const phone = document.getElementById('ckPhone').value.trim();
+  const address = document.getElementById('ckAddress').value.trim();
+  const city = document.getElementById('ckCity').value.trim();
+  const pincode = document.getElementById('ckPincode').value.trim();
+
+  if (!name || !phone || !address || !city || !pincode) {
+    showToast('Please fill in all delivery address fields.');
+    return;
+  }
+
+  const items = Object.values(cart).map(i => ({ productId: i.id, qty: i.qty }));
+
+  try {
+    const res = await fetch(`${API_BASE}/orders`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${authToken}` },
+      body: JSON.stringify({ items, address, city, pincode, phone, paymentMethod: selectedPayment })
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      showToast(data.error || 'Could not place order.');
+      return;
+    }
+    cart = {};
+    updateCart();
+    showToast('🎉 Order placed! Tracking your delivery...');
+    showPage('tracking');
+    await loadOrders();
+    scheduleAutoProgress(data.order.orderId);
+  } catch (netErr) {
+    showToast('Could not reach the server. Please try again.');
+  }
+}
+
+function scheduleAutoProgress(orderId) {
+  const tick = async () => {
+    try {
+      const res = await fetch(`${API_BASE}/orders/${orderId}/advance`, {
+        method: 'PATCH',
+        headers: { Authorization: `Bearer ${authToken}` }
+      });
+      const data = await res.json();
+      if (document.getElementById('page-tracking').style.display !== 'none') await loadOrders();
+      if (res.ok && data.status < statusSteps.length - 1) setTimeout(tick, 6000);
+    } catch (netErr) { /* stop silently if offline */ }
+  };
+  setTimeout(tick, 6000);
+}
+
+async function loadOrders() {
+  if (!currentUser || !authToken) { orders = []; return; }
+  try {
+    const res = await fetch(`${API_BASE}/orders`, {
+      headers: { Authorization: `Bearer ${authToken}` }
+    });
+    if (!res.ok) return;
+    const data = await res.json();
+    orders = data.orders;
+    if (document.getElementById('page-tracking').style.display !== 'none') renderTracking();
+  } catch (netErr) { /* keep whatever was last loaded */ }
+}
+
+function renderTracking() {
+  const body = document.getElementById('trackingBody');
+  if (!currentUser) {
+    body.innerHTML = `<div class="empty-state"><div class="icon">🔒</div><p>Log in to see your orders.</p><br>
+      <a href="#" class="btn-primary" onclick="showPage('login');return false;">Login / Sign Up →</a></div>`;
+    return;
+  }
+  if (!orders.length) {
+    body.innerHTML = `<div class="empty-state"><div class="icon">📦</div><p>You haven't placed any orders yet.</p><br>
+      <a href="#" class="btn-primary" onclick="goHome('prices');return false;">Start Shopping →</a></div>`;
+    return;
+  }
+  body.innerHTML = orders.map(o => `
+    <div class="order-card">
+      <div class="order-card-head">
+        <div><span class="order-id">#${o.id}</span> <span class="order-date">· ${new Date(o.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</span></div>
+        <div style="font-weight:700;">₹${o.total.toLocaleString()}</div>
+      </div>
+      <div style="font-size:.85rem;color:var(--muted);margin-bottom:.5rem;">📍 ${o.address}</div>
+      <div style="font-size:.85rem;color:var(--muted);margin-bottom:1rem;">${o.items.map(i => `${i.emoji} ${i.name} ×${i.qty}`).join(', ')}</div>
+      <div class="tracker">
+        <div class="tracker-fill" style="width:${(o.status / (statusSteps.length - 1)) * 100}%"></div>
+        ${statusSteps.map((s, i) => `
+          <div class="tstep ${i < o.status ? 'done' : i === o.status ? 'current' : ''}">
+            <div class="tstep-dot">${i <= o.status ? s.icon : i + 1}</div>
+            <div class="tstep-label">${s.label}</div>
+          </div>
+        `).join('')}
+      </div>
+      ${o.status === statusSteps.length - 1
+        ? `<p style="color:var(--leaf);font-weight:600;font-size:.9rem;">✅ Delivered — enjoy your avocados!</p>`
+        : `<p style="font-size:.82rem;color:var(--muted);">Status updates automatically as your order moves.</p>`}
+    </div>
+  `).join('');
+}
+
+// ── RENDER PRODUCTS ───────────────────────────────────────────────────────
+function renderRipeness(level) {
+  const colors = ['r1','r2','r3','r4','r5'];
+  return `<div class="ripeness-bar">` +
+    colors.map((c,i) => `<div class="ripeness-dot ${i < level ? 'filled ' + c : ''}"></div>`).join('') +
+    `</div><div style="font-size:.72rem;color:var(--muted);margin-bottom:.8rem">${['','Almost ready','2–3 days','Ready now','Very ripe','Overripe'][level]} ripeness</div>`;
+}
+
+function renderProducts() {
+  document.getElementById('priceGrid').innerHTML = products.map(p => `
+    <div class="price-card">
+      <div class="price-variety">${p.variety}</div>
+      <div class="price-name">${p.name}</div>
+      ${p.tag ? `<div class="price-tag ${p.tagType}">${p.tag}</div>` : ''}
+      <div class="price-row">
+        <div class="price-amount">₹${p.price}<sub> /-</sub></div>
+        <div class="price-unit">${p.unit}</div>
+      </div>
+      ${renderRipeness(p.ripeness)}
+      <button class="btn-add" onclick="addToCart(${p.id})">+ Add to Cart</button>
+    </div>
+  `).join('');
+}
+
+function renderVendors() {
+  document.getElementById('vendorGrid').innerHTML = vendors.map(v => `
+    <div class="vendor-card">
+      <div class="vendor-header">
+        <div class="vendor-avatar">${v.emoji}</div>
+        <div>
+          <div class="vendor-name">${v.name}</div>
+          <div class="vendor-loc">📍 ${v.loc}</div>
+        </div>
+      </div>
+      <div class="vendor-stars">
+        ${'★'.repeat(Math.round(v.rating))}${'☆'.repeat(5-Math.round(v.rating))}
+        <span>${v.rating} (${v.reviews} reviews)</span>
+      </div>
+      <div class="vendor-chips">
+        ${v.tags.map(t => `<span class="vendor-chip">${t}</span>`).join('')}
+      </div>
+      <div class="vendor-meta">
+        <div>Min. order <strong>${v.minOrder}</strong></div>
+        <div>Delivery <strong>${v.delivery}</strong></div>
+      </div>
+      <div class="vendor-badge">
+        <span class="verified">${v.verified ? '✅ Verified Vendor' : '⏳ Pending Verification'}</span>
+        <button class="btn-shop" onclick="showToast('Browsing ${v.name}...')">Shop →</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ── TOAST ─────────────────────────────────────────────────────────────────
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ── NEWSLETTER ────────────────────────────────────────────────────────────
+function subscribeNL(btn) {
+  const input = btn.previousElementSibling;
+  if (!input.value || !input.value.includes('@')) { showToast('Please enter a valid email.'); return; }
+  btn.textContent = '✅ Subscribed!';
+  input.value = '';
+  setTimeout(() => btn.textContent = 'Get Alerts', 3000);
+}
+
+// ── MOBILE NAV ────────────────────────────────────────────────────────────
+function toggleNav() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+document.querySelectorAll('#navLinks a').forEach(a => a.addEventListener('click', () => {
+  document.getElementById('navLinks').classList.remove('open');
+}));
+
+// ── INIT ──────────────────────────────────────────────────────────────────
+renderProducts();
+renderVendors();
+renderAuthArea();
+</script>
+</body>
+</html>
